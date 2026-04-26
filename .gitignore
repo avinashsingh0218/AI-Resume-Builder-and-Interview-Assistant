@@ -1,0 +1,15 @@
+# Backend
+ai-resume-interviewer-backend/.venv/
+ai-resume-interviewer-backend/__pycache__/
+ai-resume-interviewer-backend/*.pyc
+ai-resume-interviewer-backend/.env
+ai-resume-interviewer-backend/ai_resume.db
+
+# Frontend
+ai-resume-interviewer-frontend/node_modules/
+ai-resume-interviewer-frontend/build/
+ai-resume-interviewer-frontend/.env
+ai-resume-interviewer-frontend/.env.local
+
+# OS
+.DS_Store
