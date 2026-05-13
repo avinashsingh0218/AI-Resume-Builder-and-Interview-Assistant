@@ -47,17 +47,17 @@ export function ScoreChart({ data }) {
               <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
           <XAxis 
             dataKey="name" 
-            stroke="#ffffff40" 
+            stroke="#94a3b8" 
             fontSize={12} 
             tickLine={false}
             axisLine={false}
             dy={10}
           />
           <YAxis 
-            stroke="#ffffff40" 
+            stroke="#94a3b8" 
             fontSize={12} 
             tickLine={false}
             axisLine={false}
@@ -66,14 +66,14 @@ export function ScoreChart({ data }) {
           />
           <Tooltip 
             contentStyle={{ 
-              backgroundColor: '#10101a', 
-              borderColor: '#ffffff10',
+              backgroundColor: '#ffffff', 
+              borderColor: '#e2e8f0',
               borderRadius: '12px',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
-              color: '#fff'
+              boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
+              color: '#0f172a'
             }}
             itemStyle={{ color: '#6366f1', fontWeight: 'bold' }}
-            labelStyle={{ color: '#ffffff80', marginBottom: '4px', fontSize: '12px' }}
+            labelStyle={{ color: '#64748b', marginBottom: '4px', fontSize: '12px' }}
           />
           <Area 
             type="monotone" 

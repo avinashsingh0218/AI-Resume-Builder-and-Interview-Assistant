@@ -6,20 +6,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: "#050508",
-        foreground: "#ffffff",
-        card: "#0c0c14",
-        "card-hover": "#141421",
-        border: "#1e1e2e",
+        background: "#f8fafc",
+        foreground: "#0f172a",
+        card: "#ffffff",
+        "card-hover": "#f1f5f9",
+        border: "#e2e8f0",
         accent: {
           DEFAULT: "#6366f1",
           hover: "#4f46e5",
-          muted: "rgba(99, 102, 241, 0.1)",
+          muted: "rgba(99, 102, 241, 0.05)",
         },
         success: "#10b981",
         danger: "#ef4444",
         warning: "#f59e0b",
-        muted: "#94a3b8",
+        muted: "#64748b",
       },
       borderRadius: {
         xl: "1rem",

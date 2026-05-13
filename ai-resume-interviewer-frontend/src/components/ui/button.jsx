@@ -3,11 +3,11 @@ import { cn } from "../../lib/utils"
 
 const Button = React.forwardRef(({ className, variant = "primary", size = "md", ...props }, ref) => {
   const variants = {
-    primary: "bg-accent text-white hover:bg-accent-hover shadow-lg shadow-accent/20",
-    secondary: "bg-card border border-border text-foreground hover:bg-card-hover",
-    ghost: "text-muted hover:text-foreground hover:bg-card",
-    danger: "bg-danger text-white hover:opacity-90",
-    outline: "border border-accent text-accent hover:bg-accent-muted",
+    primary: "bg-accent text-white hover:bg-accent-hover shadow-lg shadow-accent/20 active:scale-[0.98]",
+    secondary: "bg-white border border-slate-200 text-slate-900 hover:bg-slate-50 hover:border-slate-300 shadow-sm",
+    ghost: "text-slate-500 hover:text-slate-900 hover:bg-slate-100",
+    danger: "bg-rose-600 text-white hover:bg-rose-700 shadow-lg shadow-rose-600/10 active:scale-[0.98]",
+    outline: "border border-accent text-accent hover:bg-accent/5",
   }
 
   const sizes = {
@@ -33,11 +33,11 @@ Button.displayName = "Button"
 
 const Badge = ({ children, variant = "default", className }) => {
   const variants = {
-    default: "bg-card border border-border text-muted",
-    accent: "bg-accent-muted text-accent border border-accent/20",
-    success: "bg-success/10 text-success border border-success/20",
-    danger: "bg-danger/10 text-danger border border-danger/20",
-    warning: "bg-warning/10 text-warning border border-warning/20",
+    default: "bg-slate-100 border border-slate-200 text-slate-600",
+    accent: "bg-accent/5 text-accent border border-accent/10",
+    success: "bg-emerald-50 text-emerald-600 border border-emerald-100",
+    danger: "bg-rose-50 text-rose-600 border border-rose-100",
+    warning: "bg-amber-50 text-warning border border-amber-100",
   }
 
   return (

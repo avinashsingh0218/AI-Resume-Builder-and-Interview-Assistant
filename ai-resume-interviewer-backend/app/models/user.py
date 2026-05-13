@@ -12,6 +12,12 @@ class User(Base):
     email = Column(String, unique=True, index=True, nullable=False)
     hashed_password = Column(String, nullable=False)
     is_admin = Column(Boolean, default=False)
+    is_verified = Column(Boolean, default=False)
+    role = Column(String(20), default="candidate")  # candidate, recruiter, admin
+
+    # Email verification
+    verification_token = Column(String, nullable=True)
+    verification_token_expiry = Column(DateTime, nullable=True)
     
     # Profile fields
     phone = Column(String, nullable=True)

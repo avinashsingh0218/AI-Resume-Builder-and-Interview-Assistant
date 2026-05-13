@@ -11,6 +11,7 @@ from app.schemas.resume import ResumeCreate, ResumeOut
 from app.services.ai_service import generate_resume_content, calculate_ats_score, parse_resume_text
 from app.services.resume_parser import extract_text
 from app.services.pdf_service import generate_resume_pdf
+from app.services.email_service import send_feedback_email
 
 router = APIRouter(prefix="/resume", tags=["Resume"])
 
@@ -54,6 +55,21 @@ def generate_resume(
     db.add(resume)
     db.commit()
     db.refresh(resume)
+
+    # Send feedback email (non-blocking, background thread)
+    try:
+        send_feedback_email(
+            to_email=current_user.email,
+            full_name=current_user.full_name,
+            feedback_type="resume",
+            score=ats_result["score"],
+            strengths=f"Resume generated for {data.job_role} role with key skills: {data.skills[:100]}",
+            weaknesses=f"Missing keywords: {ats_result['missing_keywords']}" if ats_result["missing_keywords"] else "",
+            suggestions="Upload to job boards and tailor for each specific job description.",
+        )
+    except Exception:
+        pass  # Never break the main flow
+
     return resume
 
 

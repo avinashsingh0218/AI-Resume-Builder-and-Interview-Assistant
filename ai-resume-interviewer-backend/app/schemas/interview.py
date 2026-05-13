@@ -14,6 +14,7 @@ class StartInterview(BaseModel):
     job_role: str
     experience_level: ExperienceLevel
     num_questions: int = 5
+    mock_type: str = "Mock 1"
 
 
 class SubmitAnswer(BaseModel):

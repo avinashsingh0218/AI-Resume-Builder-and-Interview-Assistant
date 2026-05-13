@@ -10,17 +10,17 @@ export function Demo() {
     <div className="w-full h-[500px] relative bg-background rounded-3xl overflow-hidden border border-border shadow-2xl group">
       <Spotlight
         className="-top-40 left-0 md:left-60 md:-top-20"
-        fill="white"
+        fill="#6366f1"
       />
       
       <div className="flex h-full flex-col md:flex-row">
         {/* Left Content */}
         <div className="flex-1 p-8 md:p-12 relative z-10 flex flex-col justify-center">
-          <h1 className="text-4xl md:text-5xl font-black tracking-tighter mb-4 bg-gradient-to-br from-white to-white/40 bg-clip-text text-transparent">
-            AI Resume <br /> Interviews
+          <h1 className="text-4xl md:text-5xl font-black tracking-tighter mb-4 bg-gradient-to-br from-slate-900 to-slate-500 bg-clip-text text-transparent">
+            AI Career <br /> Platform
           </h1>
-          <p className="text-muted text-lg mb-8 max-w-sm font-medium">
-            Step into the future of job preparation with realistic 3D interactive simulations.
+          <p className="text-slate-500 text-lg mb-8 max-w-sm font-medium">
+            Step into the future of job preparation with realistic AI-powered simulations and expert resume analysis.
           </p>
           
           <div className="space-y-4 mb-8">
@@ -28,7 +28,7 @@ export function Demo() {
                { icon: Zap, text: 'Real-time AI Feedback' },
                { icon: CheckCircle, text: 'Tailored Questioning' },
              ].map((item, i) => (
-               <div key={i} className="flex items-center gap-3 text-sm font-bold text-muted/80">
+               <div key={i} className="flex items-center gap-3 text-sm font-bold text-slate-500">
                  <item.icon className="w-5 h-5 text-accent" />
                  {item.text}
                </div>

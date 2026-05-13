@@ -12,18 +12,24 @@ import {
   Activity,
   ArrowUpRight,
   Search,
-  Database
+  Database,
+  Star,
+  Trash2
 } from 'lucide-react';
 import { getAdminStats, listAllUsers } from '../api/adminApi';
+import { getReviews, getReviewStats, deleteReview } from '../api/reviewApi';
 import { Card, Badge, Button } from '../components/ui';
 import { cn } from '../utils/cn';
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState(null);
   const [users, setUsers] = useState([]);
+  const [reviews, setReviews] = useState([]);
+  const [reviewStats, setReviewStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
+  const [reviewSearch, setReviewSearch] = useState('');
 
   useEffect(() => {
     fetchData();
@@ -32,16 +38,30 @@ export default function AdminDashboard() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const [statsRes, usersRes] = await Promise.all([
+      const [statsRes, usersRes, reviewsRes, reviewStatsRes] = await Promise.all([
         getAdminStats(),
-        listAllUsers()
+        listAllUsers(),
+        getReviews(),
+        getReviewStats()
       ]);
       setStats(statsRes.data);
       setUsers(usersRes.data);
+      setReviews(reviewsRes.data);
+      setReviewStats(reviewStatsRes.data);
     } catch (err) {
       setError(err.response?.data?.detail || 'System access restricted. Administrator privileges required.');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDeleteReview = async (id) => {
+    if (!window.confirm('Are you sure you want to delete this review?')) return;
+    try {
+      await deleteReview(id);
+      fetchData();
+    } catch (err) {
+      console.error('Failed to delete review', err);
     }
   };
 
@@ -158,10 +178,11 @@ export default function AdminDashboard() {
                           <td className="py-5 px-6">
                              <Badge className={cn(
                                "text-[9px] font-black uppercase tracking-tighter border-none py-1",
-                               user.is_admin ? "bg-accent text-white shadow-[0_0_20px_rgba(99,102,241,0.3)]" : "bg-card text-muted border border-border"
+                               user.is_admin ? "bg-accent text-white shadow-[0_0_20px_rgba(99,102,241,0.3)]" : 
+                               user.role === 'recruiter' ? "bg-warning text-white" : "bg-card text-muted border border-border"
                              )}>
                                 {user.is_admin ? <Shield size={10} className="inline mr-1" /> : <UserCheck size={10} className="inline mr-1" />}
-                                {user.is_admin ? 'ADMIN' : 'USER'}
+                                {user.is_admin ? 'ADMIN' : user.role?.toUpperCase() || 'USER'}
                              </Badge>
                           </td>
                           <td className="py-5 px-6">
@@ -195,6 +216,104 @@ export default function AdminDashboard() {
               </div>
            </div>
         </Card>
+      </div>
+
+      {/* Reviews Section */}
+      <div className="space-y-6 pb-20">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+           <h2 className="text-xl font-bold flex items-center gap-2">
+              <Star className="w-5 h-5 text-warning" /> Voice of Architects
+           </h2>
+           <div className="flex items-center gap-4">
+              <div className="flex items-center bg-card/50 border border-border px-4 py-2 rounded-xl gap-3">
+                 <div className="flex items-center gap-1 text-warning">
+                    <Star size={16} className="fill-current" />
+                    <span className="text-lg font-black">{reviewStats?.average_rating?.toFixed(1) || '0.0'}</span>
+                 </div>
+                 <div className="h-4 w-[1px] bg-border" />
+                 <span className="text-[10px] font-black text-muted uppercase tracking-widest">{reviewStats?.total_reviews || 0} Reviews</span>
+              </div>
+              <div className="relative group">
+                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted group-focus-within:text-accent transition-colors" />
+                 <input 
+                   type="text" 
+                   placeholder="Search reviews..." 
+                   className="bg-card border border-border rounded-xl pl-12 pr-4 py-2 outline-none focus:border-accent transition-all text-sm font-medium w-64"
+                   value={reviewSearch}
+                   onChange={e => setReviewSearch(e.target.value)}
+                 />
+              </div>
+           </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+           {/* Distribution */}
+           <Card className="p-6 border-border bg-[#10101a]/30 h-fit">
+              <h3 className="text-sm font-black uppercase tracking-widest text-muted mb-6">Rating Distribution</h3>
+              <div className="space-y-4">
+                 {[5, 4, 3, 2, 1].map(star => {
+                    const count = reviewStats?.distribution?.[star] || 0;
+                    const percentage = reviewStats?.total_reviews ? (count / reviewStats.total_reviews) * 100 : 0;
+                    return (
+                       <div key={star} className="flex items-center gap-4">
+                          <div className="flex items-center gap-1 w-8">
+                             <span className="text-xs font-bold">{star}</span>
+                             <Star size={10} className="text-muted fill-current" />
+                          </div>
+                          <div className="flex-1 h-1.5 bg-background rounded-full overflow-hidden">
+                             <div 
+                                className="h-full bg-warning transition-all duration-1000" 
+                                style={{ width: `${percentage}%` }}
+                             />
+                          </div>
+                          <span className="text-[10px] font-bold text-muted w-6 text-right">{count}</span>
+                       </div>
+                    );
+                 })}
+              </div>
+           </Card>
+
+           {/* Review List */}
+           <div className="lg:col-span-2 space-y-4">
+              {reviews.filter(r => r.comment?.toLowerCase().includes(reviewSearch.toLowerCase()) || r.full_name?.toLowerCase().includes(reviewSearch.toLowerCase())).map(review => (
+                 <Card key={review.id} className="p-5 border-border/50 hover:border-warning/30 transition-all group">
+                    <div className="flex justify-between items-start mb-3">
+                       <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-full bg-warning/10 flex items-center justify-center text-warning font-black text-[10px]">
+                             {review.full_name?.charAt(0)}
+                          </div>
+                          <div>
+                             <h4 className="text-sm font-bold tracking-tight">{review.full_name}</h4>
+                             <div className="flex gap-0.5 mt-0.5">
+                                {[...Array(5)].map((_, i) => (
+                                   <Star key={i} size={10} className={cn(i < review.rating ? "text-warning fill-current" : "text-muted/30")} />
+                                ))}
+                             </div>
+                          </div>
+                       </div>
+                       <div className="flex items-center gap-3">
+                          <span className="text-[10px] font-bold text-muted uppercase tracking-tighter">
+                             {new Date(review.created_at).toLocaleDateString()}
+                          </span>
+                          <button 
+                             onClick={() => handleDeleteReview(review.id)}
+                             className="p-1.5 text-muted hover:text-danger hover:bg-danger/10 rounded-lg transition-all opacity-0 group-hover:opacity-100"
+                          >
+                             <Trash2 size={14} />
+                          </button>
+                       </div>
+                    </div>
+                    <p className="text-xs text-muted leading-relaxed italic">"{review.comment || 'No comment provided.'}"</p>
+                 </Card>
+              ))}
+              {reviews.length === 0 && (
+                 <div className="text-center py-20 bg-card/10 rounded-3xl border border-dashed border-border">
+                    <Star className="w-12 h-12 text-muted/20 mx-auto mb-4" />
+                    <p className="text-muted font-medium italic">No reviews have been submitted yet.</p>
+                 </div>
+              )}
+           </div>
+        </div>
       </div>
     </div>
   );

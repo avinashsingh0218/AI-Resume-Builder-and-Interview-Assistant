@@ -46,7 +46,7 @@ export const AuthProvider = ({ children }) => {
 
     const register = async (full_name, email, password) => {
         await api.post('/auth/register', { full_name, email, password });
-        await login(email, password);
+        // Email verification required, so we do not auto-login anymore.
     };
 
     return (

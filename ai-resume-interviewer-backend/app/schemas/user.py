@@ -8,6 +8,7 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str
     is_admin: Optional[bool] = False
+    role: Optional[str] = "candidate"
 
 
 class UserLogin(BaseModel):
@@ -20,6 +21,8 @@ class UserOut(BaseModel):
     full_name: str
     email: str
     is_admin: bool
+    is_verified: bool = False
+    role: str
     phone: Optional[str] = None
     linkedin_url: Optional[str] = None
     portfolio_url: Optional[str] = None

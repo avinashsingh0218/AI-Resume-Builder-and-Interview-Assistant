@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1, "topic": "Arrays", "difficulty": "Easy",
+    "question": "Find the maximum element in an array.",
+    "starter_code": "def find_max(arr):\n    # Write your solution here\n    pass",
+    "expected_answer": "def find_max(arr):\n    return max(arr)",
+    "test_cases": [{"input": "[3,1,4,1,5,9]", "output": "9"}, {"input": "[1]", "output": "1"}],
+    "tags": ["array", "linear-scan"]
+  },
+  {
+    "id": 2, "topic": "Arrays", "difficulty": "Medium",
+    "question": "Given an array of integers, return indices of the two numbers that add up to target.",
+    "starter_code": "def two_sum(nums, target):\n    pass",
+    "expected_answer": "def two_sum(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        if target - n in seen:\n            return [seen[target - n], i]\n        seen[n] = i",
+    "test_cases": [{"input": "nums=[2,7,11,15], target=9", "output": "[0,1]"}, {"input": "nums=[3,2,4], target=6", "output": "[1,2]"}],
+    "tags": ["hashmap", "two-pointers"]
+  },
+  {
+    "id": 3, "topic": "Arrays", "difficulty": "Hard",
+    "question": "Find the median of two sorted arrays in O(log(m+n)) time.",
+    "starter_code": "def find_median_sorted_arrays(nums1, nums2):\n    pass",
+    "expected_answer": "Use binary search on the smaller array to partition both arrays.",
+    "test_cases": [{"input": "nums1=[1,3], nums2=[2]", "output": "2.0"}, {"input": "nums1=[1,2], nums2=[3,4]", "output": "2.5"}],
+    "tags": ["binary-search", "divide-and-conquer"]
+  },
+  {
+    "id": 4, "topic": "Strings", "difficulty": "Easy",
+    "question": "Check if a string is a palindrome.",
+    "starter_code": "def is_palindrome(s):\n    pass",
+    "expected_answer": "def is_palindrome(s):\n    return s == s[::-1]",
+    "test_cases": [{"input": "\"racecar\"", "output": "true"}, {"input": "\"hello\"", "output": "false"}],
+    "tags": ["string", "two-pointers"]
+  },
+  {
+    "id": 5, "topic": "Strings", "difficulty": "Medium",
+    "question": "Find the length of the longest substring without repeating characters.",
+    "starter_code": "def length_of_longest_substring(s):\n    pass",
+    "expected_answer": "def length_of_longest_substring(s):\n    seen = {}\n    left = res = 0\n    for right, c in enumerate(s):\n        if c in seen and seen[c] >= left:\n            left = seen[c] + 1\n        seen[c] = right\n        res = max(res, right - left + 1)\n    return res",
+    "test_cases": [{"input": "\"abcabcbb\"", "output": "3"}, {"input": "\"bbbbb\"", "output": "1"}],
+    "tags": ["sliding-window", "hashmap"]
+  },
+  {
+    "id": 6, "topic": "Strings", "difficulty": "Hard",
+    "question": "Given a string s and pattern p, implement wildcard pattern matching with '?' and '*'.",
+    "starter_code": "def is_match(s, p):\n    pass",
+    "expected_answer": "Use DP table where dp[i][j] = True if s[:i] matches p[:j].",
+    "test_cases": [{"input": "s=\"aa\", p=\"a*\"", "output": "true"}, {"input": "s=\"cb\", p=\"?a\"", "output": "false"}],
+    "tags": ["dp", "string"]
+  },
+  {
+    "id": 7, "topic": "Linked List", "difficulty": "Easy",
+    "question": "Reverse a singly linked list.",
+    "starter_code": "def reverse_list(head):\n    pass",
+    "expected_answer": "def reverse_list(head):\n    prev = None\n    curr = head\n    while curr:\n        nxt = curr.next\n        curr.next = prev\n        prev = curr\n        curr = nxt\n    return prev",
+    "test_cases": [{"input": "1->2->3->4->5", "output": "5->4->3->2->1"}],
+    "tags": ["linked-list", "iteration"]
+  },
+  {
+    "id": 8, "topic": "Linked List", "difficulty": "Medium",
+    "question": "Detect if a linked list has a cycle.",
+    "starter_code": "def has_cycle(head):\n    pass",
+    "expected_answer": "def has_cycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow == fast:\n            return True\n    return False",
+    "test_cases": [{"input": "3->2->0->-4 (cycle to pos 1)", "output": "true"}, {"input": "1->2 (no cycle)", "output": "false"}],
+    "tags": ["floyd-cycle", "two-pointers"]
+  },
+  {
+    "id": 9, "topic": "Stack", "difficulty": "Easy",
+    "question": "Check if parentheses in a string are balanced.",
+    "starter_code": "def is_valid(s):\n    pass",
+    "expected_answer": "def is_valid(s):\n    stack = []\n    mapping = {')':'(', ']':'[', '}':'{'}\n    for c in s:\n        if c in mapping:\n            if not stack or stack[-1] != mapping[c]: return False\n            stack.pop()\n        else:\n            stack.append(c)\n    return not stack",
+    "test_cases": [{"input": "\"()[]{}\"", "output": "true"}, {"input": "\"(]\"", "output": "false"}],
+    "tags": ["stack", "string"]
+  },
+  {
+    "id": 10, "topic": "Stack", "difficulty": "Medium",
+    "question": "Implement a stack that supports push, pop, top, and getMin in O(1).",
+    "starter_code": "class MinStack:\n    def __init__(self): pass\n    def push(self, val): pass\n    def pop(self): pass\n    def top(self): pass\n    def getMin(self): pass",
+    "expected_answer": "Maintain a second stack that tracks the current minimum at each level.",
+    "test_cases": [{"input": "push(-2), push(0), push(-3), getMin, pop, top, getMin", "output": "-3, 0, -2"}],
+    "tags": ["stack", "design"]
+  },
+  {
+    "id": 11, "topic": "Queue", "difficulty": "Easy",
+    "question": "Implement a queue using two stacks.",
+    "starter_code": "class MyQueue:\n    def __init__(self): pass\n    def push(self, x): pass\n    def pop(self): pass\n    def peek(self): pass\n    def empty(self): pass",
+    "expected_answer": "Use one stack for push and one for pop; transfer lazily.",
+    "test_cases": [{"input": "push(1), push(2), peek, pop, empty", "output": "1, 1, false"}],
+    "tags": ["queue", "stack", "design"]
+  },
+  {
+    "id": 12, "topic": "Queue", "difficulty": "Medium",
+    "question": "Given a stream of integers, find the sliding window maximum of size k.",
+    "starter_code": "def max_sliding_window(nums, k):\n    pass",
+    "expected_answer": "Use a deque to maintain indices of useful elements in decreasing order.",
+    "test_cases": [{"input": "nums=[1,3,-1,-3,5,3,6,7], k=3", "output": "[3,3,5,5,6,7]"}],
+    "tags": ["deque", "sliding-window"]
+  },
+  {
+    "id": 13, "topic": "Trees", "difficulty": "Easy",
+    "question": "Find the maximum depth of a binary tree.",
+    "starter_code": "def max_depth(root):\n    pass",
+    "expected_answer": "def max_depth(root):\n    if not root: return 0\n    return 1 + max(max_depth(root.left), max_depth(root.right))",
+    "test_cases": [{"input": "[3,9,20,null,null,15,7]", "output": "3"}],
+    "tags": ["tree", "recursion", "dfs"]
+  },
+  {
+    "id": 14, "topic": "Trees", "difficulty": "Medium",
+    "question": "Return the level order traversal of a binary tree as a list of lists.",
+    "starter_code": "def level_order(root):\n    pass",
+    "expected_answer": "Use a queue (BFS); collect nodes level by level.",
+    "test_cases": [{"input": "[3,9,20,null,null,15,7]", "output": "[[3],[9,20],[15,7]]"}],
+    "tags": ["tree", "bfs", "queue"]
+  },
+  {
+    "id": 15, "topic": "Trees", "difficulty": "Hard",
+    "question": "Serialize and deserialize a binary tree.",
+    "starter_code": "class Codec:\n    def serialize(self, root): pass\n    def deserialize(self, data): pass",
+    "expected_answer": "Use BFS or preorder DFS with null markers for serialization, then reconstruct.",
+    "test_cases": [{"input": "[1,2,3,null,null,4,5]", "output": "[1,2,3,null,null,4,5]"}],
+    "tags": ["tree", "design", "serialization"]
+  },
+  {
+    "id": 16, "topic": "Graphs", "difficulty": "Easy",
+    "question": "Count the number of connected components in an undirected graph.",
+    "starter_code": "def count_components(n, edges):\n    pass",
+    "expected_answer": "Use Union-Find or DFS/BFS to visit all nodes.",
+    "test_cases": [{"input": "n=5, edges=[[0,1],[1,2],[3,4]]", "output": "2"}],
+    "tags": ["graph", "union-find", "dfs"]
+  },
+  {
+    "id": 17, "topic": "Graphs", "difficulty": "Medium",
+    "question": "Given a grid of '1's (land) and '0's (water), count the number of islands.",
+    "starter_code": "def num_islands(grid):\n    pass",
+    "expected_answer": "Use DFS/BFS; sink each visited land cell by marking it '0'.",
+    "test_cases": [{"input": "[[1,1,0],[0,1,0],[0,0,1]]", "output": "2"}],
+    "tags": ["graph", "dfs", "bfs", "matrix"]
+  },
+  {
+    "id": 18, "topic": "Graphs", "difficulty": "Hard",
+    "question": "Find the shortest path in a weighted graph using Dijkstra's algorithm.",
+    "starter_code": "def dijkstra(graph, src):\n    pass",
+    "expected_answer": "Use a min-heap; greedily pick the shortest tentative distance node.",
+    "test_cases": [{"input": "graph with 5 nodes, src=0", "output": "distances from src"}],
+    "tags": ["graph", "dijkstra", "heap"]
+  },
+  {
+    "id": 19, "topic": "DP", "difficulty": "Easy",
+    "question": "Climbing stairs: you can climb 1 or 2 steps. How many ways to reach step n?",
+    "starter_code": "def climb_stairs(n):\n    pass",
+    "expected_answer": "def climb_stairs(n):\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return b",
+    "test_cases": [{"input": "n=4", "output": "5"}, {"input": "n=2", "output": "2"}],
+    "tags": ["dp", "fibonacci"]
+  },
+  {
+    "id": 20, "topic": "DP", "difficulty": "Medium",
+    "question": "Given a 0/1 knapsack with weights and values, find the max value for capacity W.",
+    "starter_code": "def knapsack(W, weights, values, n):\n    pass",
+    "expected_answer": "Build a 2D DP table dp[i][w] = max value using first i items with capacity w.",
+    "test_cases": [{"input": "W=5, weights=[1,2,3], values=[1,6,10]", "output": "16"}],
+    "tags": ["dp", "knapsack"]
+  },
+  {
+    "id": 21, "topic": "DP", "difficulty": "Hard",
+    "question": "Find the longest increasing subsequence (LIS) in O(n log n) time.",
+    "starter_code": "def length_of_lis(nums):\n    pass",
+    "expected_answer": "Use patience sorting with binary search (bisect) to maintain a tails array.",
+    "test_cases": [{"input": "[10,9,2,5,3,7,101,18]", "output": "4"}, {"input": "[0,1,0,3,2,3]", "output": "4"}],
+    "tags": ["dp", "binary-search", "patience-sort"]
+  },
+  {
+    "id": 22, "topic": "SQL", "difficulty": "Easy",
+    "question": "Write a query to find all employees with salary greater than 50000.",
+    "starter_code": "SELECT ...\nFROM employees\nWHERE ...;",
+    "expected_answer": "SELECT * FROM employees WHERE salary > 50000;",
+    "test_cases": [{"input": "employees table with salary column", "output": "rows where salary > 50000"}],
+    "tags": ["sql", "select", "where"]
+  },
+  {
+    "id": 23, "topic": "SQL", "difficulty": "Medium",
+    "question": "Find the second highest salary from an Employee table without using LIMIT.",
+    "starter_code": "SELECT ...\nFROM Employee;",
+    "expected_answer": "SELECT MAX(Salary) FROM Employee WHERE Salary < (SELECT MAX(Salary) FROM Employee);",
+    "test_cases": [{"input": "salaries=[100,200,300]", "output": "200"}],
+    "tags": ["sql", "subquery", "aggregation"]
+  },
+  {
+    "id": 24, "topic": "SQL", "difficulty": "Hard",
+    "question": "Write a query to find each department's top-earning employee using window functions.",
+    "starter_code": "SELECT ...\nFROM employees;",
+    "expected_answer": "SELECT * FROM (SELECT *, RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk FROM employees) t WHERE rnk = 1;",
+    "test_cases": [{"input": "employees with dept and salary columns", "output": "top earner per department"}],
+    "tags": ["sql", "window-functions", "rank"]
+  },
+  {
+    "id": 25, "topic": "OOP", "difficulty": "Easy",
+    "question": "Explain the four pillars of OOP with a short Python example for each.",
+    "starter_code": "# Encapsulation, Inheritance, Polymorphism, Abstraction\n# Write examples below:",
+    "expected_answer": "Encapsulation: private attributes via __. Inheritance: class Child(Parent). Polymorphism: method overriding. Abstraction: ABC + @abstractmethod.",
+    "test_cases": [],
+    "tags": ["oop", "concepts", "python"]
+  },
+  {
+    "id": 26, "topic": "OOP", "difficulty": "Medium",
+    "question": "Design a Library Management System using OOP principles in Python.",
+    "starter_code": "class Library:\n    pass\n\nclass Book:\n    pass\n\nclass Member:\n    pass",
+    "expected_answer": "Book class with title/author/isbn. Library with catalog and borrow/return methods. Member with borrowed_books list.",
+    "test_cases": [],
+    "tags": ["oop", "design", "system-design"]
+  },
+  {
+    "id": 27, "topic": "OOP", "difficulty": "Hard",
+    "question": "Implement the Observer design pattern in Python.",
+    "starter_code": "class Subject:\n    pass\n\nclass Observer:\n    pass",
+    "expected_answer": "Subject maintains a list of observers and notifies them on state change. Observer defines an update() interface.",
+    "test_cases": [],
+    "tags": ["oop", "design-patterns", "observer"]
+  },
+  {
+    "id": 28, "topic": "Linked List", "difficulty": "Hard",
+    "question": "Merge k sorted linked lists into one sorted linked list.",
+    "starter_code": "def merge_k_lists(lists):\n    pass",
+    "expected_answer": "Use a min-heap of (val, index, node). Pop minimum, push its next into the heap.",
+    "test_cases": [{"input": "[[1,4,5],[1,3,4],[2,6]]", "output": "[1,1,2,3,4,4,5,6]"}],
+    "tags": ["linked-list", "heap", "merge"]
+  },
+  {
+    "id": 29, "topic": "Stack", "difficulty": "Hard",
+    "question": "Evaluate a Reverse Polish Notation (RPN) expression.",
+    "starter_code": "def eval_rpn(tokens):\n    pass",
+    "expected_answer": "def eval_rpn(tokens):\n    stack = []\n    for t in tokens:\n        if t in '+-*/':\n            b, a = stack.pop(), stack.pop()\n            stack.append(int(a / b) if t == '/' else eval(f'{a}{t}{b}'))\n        else:\n            stack.append(int(t))\n    return stack[0]",
+    "test_cases": [{"input": "[\"2\",\"1\",\"+\",\"3\",\"*\"]", "output": "9"}],
+    "tags": ["stack", "math"]
+  },
+  {
+    "id": 30, "topic": "Graphs", "difficulty": "Hard",
+    "question": "Detect a cycle in a directed graph using DFS.",
+    "starter_code": "def has_cycle(n, edges):\n    pass",
+    "expected_answer": "Use three-color DFS (white/gray/black). Gray means currently in recursion stack.",
+    "test_cases": [{"input": "n=4, edges=[[0,1],[1,2],[2,0]]", "output": "true"}],
+    "tags": ["graph", "dfs", "cycle-detection"]
+  }
+]

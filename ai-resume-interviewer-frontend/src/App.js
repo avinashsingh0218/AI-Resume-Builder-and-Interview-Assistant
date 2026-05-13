@@ -10,7 +10,13 @@ import AdminDashboard from './pages/AdminDashboard';
 import Profile from './pages/Profile';
 import CoverLetter from './pages/CoverLetter';
 import Reports from './pages/Reports';
+import CodingRound from './pages/CodingRound';
+import Leaderboard from './pages/Leaderboard';
+import VerifyEmail from './pages/VerifyEmail';
+import VerifyOtp from './pages/VerifyOtp';
+import MockLeaderboard from './pages/MockLeaderboard';
 import DashboardLayout from './layouts/DashboardLayout';
+import ChatWidget from './components/ChatWidget';
 import './index.css';
 
 // Protected route wrapper
@@ -18,10 +24,10 @@ function ProtectedRoute({ children }) {
   const { token, loading } = useAuth();
   if (loading) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', background: 'var(--bg-primary)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', background: '#f8fafc' }}>
         <div style={{ textAlign: 'center' }}>
-          <div className="spinner" style={{ width: '40px', height: '40px', borderWidth: '3px', margin: '0 auto 16px' }} />
-          <div style={{ color: 'var(--text-muted)', fontSize: '14px' }}>Loading...</div>
+          <div className="spinner" style={{ width: '40px', height: '40px', borderWidth: '3px', margin: '0 auto 16px', borderColor: 'var(--accent) transparent transparent transparent' }} />
+          <div style={{ color: '#64748b', fontSize: '14px', fontWeight: '600' }}>Loading your experience...</div>
         </div>
       </div>
     );
@@ -48,6 +54,8 @@ function AppRoutes() {
       {/* Public routes */}
       <Route path="/login" element={token ? <Navigate to="/dashboard" replace /> : <Login />} />
       <Route path="/register" element={token ? <Navigate to="/dashboard" replace /> : <Register />} />
+      <Route path="/verify-email" element={<VerifyEmail />} />
+      <Route path="/verify-otp" element={<VerifyOtp />} />
 
       {/* Protected routes */}
       <Route path="/dashboard" element={
@@ -87,6 +95,21 @@ function AppRoutes() {
           <AppLayout><Reports /></AppLayout>
         </ProtectedRoute>
       } />
+      <Route path="/coding" element={
+        <ProtectedRoute>
+          <AppLayout><CodingRound /></AppLayout>
+        </ProtectedRoute>
+      } />
+      <Route path="/leaderboard" element={
+        <ProtectedRoute>
+          <AppLayout><Leaderboard /></AppLayout>
+        </ProtectedRoute>
+      } />
+      <Route path="/mock-leaderboard" element={
+        <ProtectedRoute>
+          <AppLayout><MockLeaderboard /></AppLayout>
+        </ProtectedRoute>
+      } />
 
       {/* Default redirect */}
       <Route path="/" element={<Navigate to={token ? "/dashboard" : "/login"} replace />} />
@@ -100,6 +123,8 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <AppRoutes />
+        {/* Floating chatbot — visible on every page */}
+        <ChatWidget />
       </AuthProvider>
     </BrowserRouter>
   );

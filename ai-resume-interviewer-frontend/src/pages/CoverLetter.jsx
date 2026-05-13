@@ -32,13 +32,20 @@ export default function CoverLetter() {
     setError('');
     setLoading(true);
     try {
+      const resume = resumes.find(r => r.id === parseInt(selectedResume));
       const res = await generateCoverLetter({
         resume_id: parseInt(selectedResume),
+        job_role: resume?.job_role || 'Professional',
         job_description: jobDescription
       });
       setGeneratedLetter(res.data);
     } catch (err) {
-      setError(err.response?.data?.detail || 'Failed to generate cover letter.');
+      const detail = err.response?.data?.detail;
+      if (typeof detail === 'object') {
+        setError(JSON.stringify(detail));
+      } else {
+        setError(detail || 'Failed to generate cover letter.');
+      }
     } finally {
       setLoading(false);
     }

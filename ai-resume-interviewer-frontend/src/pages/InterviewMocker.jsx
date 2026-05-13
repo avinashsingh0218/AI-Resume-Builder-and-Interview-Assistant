@@ -31,7 +31,7 @@ const STAGES = { SETUP: 'setup', QUESTIONS: 'questions', ANSWER: 'answer', FEEDB
 
 export default function InterviewMocker() {
   const [stage, setStage] = useState(STAGES.SETUP);
-  const [form, setForm] = useState({ job_role: '', experience_level: 'mid', num_questions: 5 });
+  const [form, setForm] = useState({ job_role: '', experience_level: 'mid', num_questions: 5, mock_type: 'Mock 1' });
   const [session, setSession] = useState(null);
   const [questions, setQuestions] = useState([]);
   const [currentQ, setCurrentQ] = useState(0);
@@ -237,6 +237,20 @@ export default function InterviewMocker() {
                 <option value="junior">🌱 Junior (0–2 years)</option>
                 <option value="mid">🚀 Mid-Level (2–5 years)</option>
                 <option value="senior">⭐ Senior (5+ years)</option>
+              </select>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-bold text-muted ml-1 lowercase tracking-tight flex items-center gap-2">
+                <Trophy className="w-3.5 h-3.5" /> Mock Type
+              </label>
+              <select 
+                className="w-full bg-background border border-border rounded-xl px-4 py-3 outline-none focus:border-accent transition-colors" 
+                value={form.mock_type} 
+                onChange={e => setForm({ ...form, mock_type: e.target.value })}
+              >
+                <option value="Mock 1">Mock 1 (Initial Screening)</option>
+                <option value="Mock 2">Mock 2 (Deep Dive)</option>
               </select>
             </div>
 

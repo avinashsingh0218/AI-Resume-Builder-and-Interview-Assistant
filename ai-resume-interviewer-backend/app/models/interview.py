@@ -11,6 +11,7 @@ class InterviewSession(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     job_role = Column(String, nullable=False)
     experience_level = Column(String, nullable=False)  # e.g. "junior", "mid", "senior"
+    mock_type = Column(String, default="Mock 1")       # "Mock 1" or "Mock 2"
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     # Relationships
