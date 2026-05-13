@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import logging
+
+from app.config import settings
 
 from app.database.db import engine
 from app.database.base import Base
@@ -43,10 +46,13 @@ app.include_router(review.router)
 app.include_router(mock_leaderboard.router)
 app.include_router(pdf_chat.router)
 
-# ── Background Scheduler ───────────────────────────────────────────
 from apscheduler.schedulers.background import BackgroundScheduler
 from app.services.scheduler_service import gather_weekly_feedback
 from contextlib import asynccontextmanager
+
+# Setup logger
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
